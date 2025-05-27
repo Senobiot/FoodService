@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 import { API_QUERY_PARAMS } from '~/constants';
-import { QueryParams, RecipeProps, RecipesResponse } from '~/types';
+import { NewRecipeProps, QueryParams, RecipeProps, RecipesResponse } from '~/types';
 
 import { ApiEndpoints } from '../constants/api';
 import {
@@ -42,6 +42,13 @@ export const recipesApi = createApi({
             transformResponse: (response, _, arg) =>
                 transformRecieptsResponse(response as RecipesResponse | RecipeProps, arg.idKeys),
         }),
+        createRecipe: builder.mutation<object, NewRecipeProps>({
+            query: (newRecipe) => ({
+                url: '/recipe',
+                method: 'POST',
+                body: newRecipe,
+            }),
+        }),
     }),
 });
 
@@ -51,4 +58,5 @@ export const {
     useCategoryRecieptsQuery,
     useRecieptQuery,
     useRecipeByCategoryQuery,
+    useCreateRecipeMutation,
 } = recipesApi;

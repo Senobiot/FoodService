@@ -63,14 +63,13 @@ export const RelevantKitchenSection: React.FC<RelevantKitchenSectionProps> = ({
                 height={{ md: '168px', xl: '180px', '2xl': '192px' }}
                 justifyContent='space-between'
             >
-                {data.map((card, index) => {
-                    const { title, category } = card;
+                {data.map(({ title, category }, index) => {
                     if (index >= 2 && index < 5) {
                         return (
                             <CardMinimized
                                 key={index}
                                 title={title}
-                                iconUrl={category[0].categoryIconUrl}
+                                iconUrl={category[0]?.categoryIconUrl}
                             />
                         );
                     }

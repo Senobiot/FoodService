@@ -49,25 +49,21 @@ export const Slider: React.FC<SliderProps> = ({ slides = [], markdownText }) => 
                 },
             }}
         >
-            {slides.map((slide, index) => {
-                const { title, description, image, category, id, likes, bookmarks } = slide;
-
-                return (
-                    <SwiperSlide key={index} data-test-id={`${TEST_IDS.carouselCard}-${index}`}>
-                        <Link to={`${category[0].route}/${id}`}>
-                            <SliderCard
-                                title={title}
-                                description={description}
-                                image={image}
-                                categories={category}
-                                activeSearch={markdownText}
-                                likesAmount={likes}
-                                bookmarksAmount={bookmarks}
-                            />
-                        </Link>
-                    </SwiperSlide>
-                );
-            })}
+            {slides.map(({ title, description, image, category, id, likes, bookmarks }, index) => (
+                <SwiperSlide key={index} data-test-id={`${TEST_IDS.carouselCard}-${index}`}>
+                    <Link to={`${category[0]?.route}/${id}`}>
+                        <SliderCard
+                            title={title}
+                            description={description}
+                            image={image}
+                            categories={category}
+                            activeSearch={markdownText}
+                            likesAmount={likes}
+                            bookmarksAmount={bookmarks}
+                        />
+                    </Link>
+                </SwiperSlide>
+            ))}
         </Swiper>
         <Flex
             position='absolute'

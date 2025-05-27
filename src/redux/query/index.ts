@@ -13,6 +13,7 @@ export {
     useAllCategoriesQuery,
     useCategoryByIdQuery,
     useCategoryRecieptsQuery,
+    useCreateRecipeMutation,
     useRecieptQuery,
     useRecipeByCategoryQuery,
 } from './api/recipes';

@@ -7,6 +7,7 @@ export const PAGE_TITLES = {
     slider: 'Новые рецепты',
     juiciest: 'Самое сочное',
     notFound: 'Упс! Такой страницы нет',
+    newRecipe: 'Новый рецепт',
 } as const;
 
 export const EXCLUDED_ROUTES = {
@@ -15,6 +16,7 @@ export const EXCLUDED_ROUTES = {
     login: 'login',
     juiciest: 'the-juiciest',
     notFound: 'not-found',
+    newRecipe: 'new-recipe',
 } as const;
 
 export const TEST_IDS = {

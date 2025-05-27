@@ -101,6 +101,17 @@ export type RecipeProps = {
     meat?: string;
 };
 
+export type NewRecipeProps = {
+    title: string;
+    description: string;
+    time: string;
+    categoriesIds: string[];
+    portions: number;
+    image: string;
+    steps: CoockingSteps[];
+    ingredients: Ingredients[];
+};
+
 export type PreviewRecipesSectionProps = Partial<{
     recipes: RecipeProps[];
     markdownText: string;

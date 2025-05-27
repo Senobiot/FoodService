@@ -1,5 +1,7 @@
 import { Button, Image } from '@chakra-ui/react';
 
+import { BASE_URL } from '~/constants';
+
 type SliderButtonsProps = {
     controlsSize?: number;
     icon?: string;
@@ -7,7 +9,7 @@ type SliderButtonsProps = {
 
 export const SliderLeftButton: React.FC<SliderButtonsProps> = ({
     controlsSize = 12,
-    icon = '/icons/slider-arrow.svg',
+    icon = `${BASE_URL}assets/images/icons/slider-arrow.svg`,
 }) => (
     <Button
         display={{ base: 'none', xl: 'flex' }}
@@ -23,7 +25,7 @@ export const SliderLeftButton: React.FC<SliderButtonsProps> = ({
 
 export const SliderRightButton: React.FC<SliderButtonsProps> = ({
     controlsSize = 12,
-    icon = '/icons/slider-arrow.svg',
+    icon = `${BASE_URL}assets/images/icons/slider-arrow.svg`,
 }) => (
     <Button
         display={{ base: 'none', xl: 'flex' }}

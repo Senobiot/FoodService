@@ -27,6 +27,7 @@ export const RouteGuard: React.FC<{
     const isValidRoute =
         !location ||
         location === EXCLUDED_ROUTES.juiciest ||
+        location === EXCLUDED_ROUTES.newRecipe ||
         navigationTree.find((e) => e.categoryEn === location);
 
     if (!isValidRoute) {

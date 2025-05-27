@@ -1,4 +1,7 @@
 import { Flex, Image } from '@chakra-ui/react';
+import { Link } from 'react-router';
+
+import { EXCLUDED_ROUTES } from '~/constants';
 
 import { TextRegular, TextRegularProps } from '../../Text/Regular';
 
@@ -29,9 +32,11 @@ export const ButtonRounded: React.FC<ButtonRoundedProps> = ({
         justifyContent='center'
         textAlign='center'
         alignContent='center'
-        _hover={{ cursor: 'pointer', boxShadow: 'lime.300 0 0 15px' }} // так не работает - не надо будет - убрать
     >
         <Flex
+            _hover={{ cursor: 'pointer', boxShadow: 'lime.300 0 0 15px' }}
+            as={Link}
+            to={`/${EXCLUDED_ROUTES.newRecipe}`}
             justifyContent='center'
             width='40px'
             height='40px'
@@ -56,11 +61,7 @@ export const ButtonRounded: React.FC<ButtonRoundedProps> = ({
                 },
             }}
         >
-            <Image
-                src={iconUrl}
-                alt={`${text} icon`}
-                // filter={isActive ? "invert(1)" : "none" }// в макете не хватает картинки
-            />
+            <Image src={iconUrl} alt={`${text} icon`} />
         </Flex>
         <Flex flexBasis='100%' justifyContent='center'>
             <TextRegular
